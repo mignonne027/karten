@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehr zu deiner Karte</title>
+<base href="/">
+<meta name="robots" content="noindex">
+<meta name="description" content="Die ausführliche Übung zu deiner Karte.">
+<link rel="icon" href="img/symbol.png"><link rel="apple-touch-icon" href="img/symbol.png">
+<style>
+@font-face{font-family:Playfair-Medium;src:url(fonts/Playfair-Medium.ttf)}@font-face{font-family:Playfair-Italic;src:url(fonts/Playfair-Italic.ttf)}@font-face{font-family:Lato-Regular;src:url(fonts/Lato-Regular.ttf)}@font-face{font-family:Lato-Bold;src:url(fonts/Lato-Bold.ttf)}
+:root{color-scheme:light;--creme:#FAF7F2;--ton:#FBF0CF;--dunkel:#7A5A12;--ink:#3B2A5A;--vio:#5C3D8F;--leise:#66567F;--welle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3.200C12 0 22 .6 36 2.600C50 4.600 60 4 74 .4V6H0z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--creme);color:var(--ink);font:18px/1.62 Lato-Regular,Lato,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Playfair-Medium,Georgia,serif;font-weight:400;color:var(--vio);line-height:1.14;margin:0;text-wrap:balance}h1{font-size:clamp(38px,7vw,60px)}h2{font-size:clamp(28px,4.6vw,38px)}h3{font-size:22px}
+b,strong{font-family:Lato-Bold,Lato,sans-serif;font-weight:400}.it{font-family:Playfair-Italic,Georgia,serif}p{margin:.7em 0}.innen{max-width:720px;margin:auto;padding:0 22px}
+button,.knopf{font:17px/1.3 Lato-Bold,Lato,sans-serif;min-height:50px;padding:12px 24px;border-radius:26px;border:0;background:var(--vio);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:10px}:focus-visible{outline:3px solid #E3A06B;outline-offset:3px}
+.ton{position:relative;background:var(--ton);margin-top:56px;padding:22px 0 44px}.ton::before{content:"";position:absolute;inset:-39px 0 auto;height:40px;background:var(--ton);-webkit-mask:var(--welle) center/100% 100%;mask:var(--welle) center/100% 100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--ton)}.kopf{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;max-width:1160px;margin:auto}.kopf img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.kopf>div:last-child{padding:30px clamp(22px,5vw,64px);text-align:center}.kopf .it{font-size:clamp(21px,2.7vw,28px);line-height:1.4;margin:18px auto 24px;max-width:22em;text-wrap:balance}.bildw{position:relative;overflow:hidden}#film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}#film.da{opacity:1}#halt{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:#FAF7F2B8;justify-content:center}#halt[hidden]{display:none}#halt svg{width:20px;height:20px;fill:none;stroke:var(--vio);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.kopf{grid-template-columns:minmax(0,1fr)}.kopf>div:last-child{padding:0 22px 34px}.bildw::after{content:"";position:absolute;inset:auto 0 -1px;height:26px;background:var(--ton);-webkit-mask:var(--welle) center/100% 100%;mask:var(--welle) center/100% 100%}}
+
+
+#uebung{background:top/min(100%,760px) auto no-repeat;padding-top:clamp(84px,19vw,142px);text-align:center;scroll-margin-top:0}#uebung ol{list-style:none;counter-reset:s;padding:0;margin:26px 0 0;text-align:left}#uebung li{counter-increment:s;position:relative;padding:0 0 20px 54px}#uebung li::before{content:counter(s);position:absolute;left:0;top:4px;width:34px;text-align:center;font:38px/1 Playfair-Italic,Georgia,serif;color:var(--dunkel)}#uebung li b{display:block;font-size:19px}
+
+
+.takt{display:flex;justify-content:center;gap:clamp(26px,9vw,70px);margin:26px 0 20px}.takt div{width:112px;height:112px;border-radius:50%;background:#fff;color:var(--dunkel);display:grid;place-content:center;font:21px Playfair-Italic,Georgia,serif;transition:background .5s,transform .5s,box-shadow .5s}.takt .an{transform:scale(1.1)}
+.mitte{text-align:center}.tempo{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}.tempo button{background:#fff;color:var(--vio);min-height:46px;padding:9px 18px}.tempo [aria-pressed=true]{background:var(--dunkel);color:#fff}
+
+
+.block{padding:44px 0 0}.wissen details{border-bottom:1px solid #DDD0EC}.wissen summary{font:22px/1.3 Playfair-Medium,Georgia,serif;color:var(--vio);cursor:pointer;padding:18px 40px 18px 0;list-style:none;position:relative}.wissen summary::-webkit-details-marker{display:none}.wissen summary::after{content:"";position:absolute;right:8px;top:26px;width:10px;height:10px;border:solid var(--vio);border-width:0 2px 2px 0;transform:rotate(45deg)}.wissen [open] summary::after{transform:rotate(-135deg);top:31px}.wissen details>div{padding:0 0 18px}.wissen ul{padding-left:1.2em}.wissen li{margin:.5em 0}
+
+footer{background:var(--ink);color:#F1EAFB;padding:32px 0 40px;font-size:15.5px}footer b{color:#fff}
+.dauer{color:var(--leise)}.werk{min-height:210px;display:grid;align-content:center;justify-items:center;gap:20px;margin:14px 0}.punkte{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.punkte button{width:58px;min-height:58px;padding:0;border-radius:50%;background:#fff;border:2px solid var(--stark);justify-content:center}.punkte .an{background:var(--stark)}.sinn{font:28px/1.2 Playfair-Medium,Georgia,serif;color:var(--vio);margin:0}
+.ball{width:220px;height:220px;display:grid;place-content:center;position:relative;font:23px Playfair-Italic,Georgia,serif}.ball i{position:absolute;inset:0;border-radius:50%;background:var(--stark);transform:scale(.45);transition:transform 1s ease-in-out}.ball span{position:relative}
+.bahn{width:min(100%,460px);display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}.bahn div{background:#fff;border-radius:22px;padding:22px 10px 54px;font:19px/1.3 Playfair-Italic,Georgia,serif;transition:background 1.2s}.bahn .an{background:var(--stark)}.bahn i{position:absolute;bottom:16px;left:25%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--vio);transition:left 2.4s ease-in-out}
+.werk{grid-template-columns:minmax(0,1fr)}.weg{position:relative;justify-self:start;width:100vw;margin:34px 0 14px calc(50% - 50vw);padding:34px 18px 0;display:flex;justify-content:space-between}.weg::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:#C9B8E4}.weg i{position:absolute;top:1px;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#F6D98B;box-shadow:0 0 24px 8px #F9D98A88;transition:left 2.8s ease-in-out}.licht[hidden]{display:none!important}.licht{width:240px;height:240px;display:grid;place-items:center}.licht i{display:block;width:200px;height:200px;border-radius:50%;background:#C9B8E4;transform:scale(.07)}.zwei{background:#fff!important;color:var(--vio)!important}.takt .an{background:var(--stark);box-shadow:0 0 0 14px color-mix(in srgb,var(--stark) 30%,transparent);color:var(--ink)}
+.blattbild{display:block;width:min(100%,340px);height:auto;border-radius:12px;box-shadow:0 12px 30px -14px #3b2a5a80;margin:16px 0}.karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(38vw,190px),1fr));gap:18px;margin:26px 0 60px}.karten a{border-radius:18px;overflow:hidden;color:var(--ink);text-decoration:none;font:19px/1.25 Playfair-Medium,Georgia,serif;text-align:center}.karten img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.karten span{display:block;padding:14px 10px 18px}.pruef{font-size:15px;color:var(--leise)}footer a{color:#fff}
+.lauf{width:min(100%,420px);font-size:16px}.lauf div{display:flex;justify-content:space-between}.lauf input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}.lauf input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--dunkel) var(--p,0%),#fff var(--p,0%))}.lauf input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--dunkel)}.lauf input::-moz-range-track{height:6px;border-radius:3px;background:#fff}.lauf input::-moz-range-progress{height:6px;border-radius:3px;background:var(--dunkel)}.lauf input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--dunkel)}
+</style>
+<div id="seite"></div>
+<footer><div class="innen"><p><b>HEAL · GROW · LOVE</b><br>MMag. Christina Pletzer, Klinische und Gesundheitspsychologin, Innsbruck</p><p><a href="/#gut-zu-wissen" style="color:#F1EAFB">Gut zu wissen</a></p></div></footer>
+<script src="seiten.js?v=5e7981a2"></script>
+<script>
+{
+const $ = i => document.getElementById(i), TON = { fruehling: ['#E6F0DA', '#47683F', '#B9D49C'], sommer: ['#FBF0CF', '#7A5A12', '#EBCB6C'], herbst: ['#F9E3CF', '#94521F', '#F0B98A'], winter: ['#E3E4F6', '#4A4A8F', '#B9BCE8'] };
+let uhren = [], tonAus = () => {};
+const stopp = () => { uhren.forEach(clearTimeout); uhren.forEach(clearInterval); uhren = []; }, spaeter = (f, ms) => uhren.push(setTimeout(f, ms)), sag = t => { $('stand').textContent = t; };
+const start = (an, aus = () => {}) => { const b = $('los'); let l = false; const t = b.textContent, ende = s => { stopp(); l = false; b.textContent = t; aus(); sag(s); }; b.onclick = () => { if (l) return ende('Spür kurz nach. Was ist jetzt da?'); l = true; b.textContent = 'Beenden'; an(ende); }; };
+const HILFE = {
+  takt: [`<div class="takt" aria-hidden="true" style="margin:0"><div id="li">links</div><div id="re">rechts</div></div><button id="los">Rhythmus starten</button><div class="tempo" role="group" aria-label="Tempo" style="margin:0"><button data-t="2000" aria-pressed="false">Langsamer</button><button data-t="1400" aria-pressed="true">Ruhig</button><button data-t="1000" aria-pressed="false">Etwas schneller</button></div>`, () => {
+    let s = 0, ms = 1400, an = false; const tick = () => { s ^= 1; $('li').classList.toggle('an', !!s); $('re').classList.toggle('an', !s); }, los = () => { stopp(); tick(); uhren.push(setInterval(tick, ms)); };
+    start(() => { an = true; los(); sag('So lange es dir guttut.'); }, () => { an = false; s = 0; $('li').className = $('re').className = ''; });
+    document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { ms = +b.dataset.t; document.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-pressed', x === b)); if (an) los(); }); }],
+  sinne: [`<p class="sinn" id="sinn"></p><div class="punkte" id="punkte"></div><button class="zwei" id="ueber">Weiter</button>`, () => {
+    const S = [['sehen', 5], ['spüren', 4], ['hören', 3], ['riechen', 2], ['schmecken', 1]]; let n = 0;
+    const zeig = () => { if (n > 4) { $('sinn').textContent = 'Nimm dir noch einen Moment Zeit.'; $('punkte').innerHTML = ''; $('ueber').textContent = 'Noch einmal'; sag('Wie fühlst du dich jetzt? Auch wenn sich nichts verändert hat, ist das vollkommen in Ordnung.'); return; } const [w, z] = S[n]; $('sinn').textContent = `${z} ${z > 1 ? 'Dinge' : 'Sache'}, die du ${w} kannst`; $('punkte').innerHTML = Array.from({ length: z }, (_, i) => `<button aria-pressed="false" aria-label="${i + 1} von ${z}"></button>`).join(''); $('ueber').textContent = 'Sinn überspringen'; sag(''); };
+    $('punkte').onclick = e => { const b = e.target.closest('button'); if (!b) return; b.classList.toggle('an'); b.setAttribute('aria-pressed', b.classList.contains('an')); $('ueber').textContent = document.querySelectorAll('.punkte .an').length ? 'Weiter' : 'Sinn überspringen'; };
+    $('ueber').onclick = () => { n = n > 4 ? 0 : n + 1; zeig(); }; zeig(); }],
+  atem: [`<div class="ball"><i id="ball"></i><span id="wort">bereit</span></div><button id="los">Begleitung starten</button>`, () => {
+    const g = (s, ms, w) => { $('ball').style.transition = `transform ${ms}ms ease-in-out`; $('ball').style.transform = `scale(${s})`; $('wort').textContent = w; };
+    start(ende => { const runde = r => { if (r > 3) return ende('Atme jetzt ganz natürlich weiter.'); sag(`Seufzer ${r} von 3`); g(.85, 2600, 'ein'); spaeter(() => g(1, 1000, 'noch ein wenig'), 2600); spaeter(() => g(.45, 6000, 'lang aus'), 3600); spaeter(() => g(.45, 100, 'Pause'), 9600); spaeter(() => runde(r + 1), 12600); }; runde(1); }, () => g(.45, 900, 'bereit')); }],
+  pendel: [`<div class="bahn" aria-hidden="true"><div id="sp">leichte Spannung</div><div id="ru">angenehme Stelle</div><i id="punkt"></i></div><button id="los">Begleitung starten</button>`, () => {
+    const hin = r => { $('punkt').style.left = r ? '75%' : '25%'; $('ru').classList.toggle('an', r); $('sp').classList.toggle('an', !r); sag(r ? 'Bleib bei der angenehmen Stelle.' : 'Nur kurz zur leichten Spannung.'); };
+    start(ende => { let t = 0; hin(true); for (let i = 0; i < 3; i++) { t += 14000; spaeter(() => hin(false), t); t += 6000; spaeter(() => hin(true), t); } spaeter(() => ende('Beweg Hände und Füße und schau dich noch einmal im Raum um.'), t + 14000); }, () => { $('sp').className = $('ru').className = ''; $('punkt').style.left = '25%'; }); }],
+  stimme: [`<button id="los">Aufnahme anhören</button><div class="lauf"><input type="range" id="stelle" min="0" value="0" step="1" aria-label="Stelle in der Aufnahme"><div><span id="jetzt">0:00</span><span id="ganz"></span></div></div>`, c => {
+    const ton = new Audio(c.ton), s = $('stelle'), z = x => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0'); ton.preload = 'none'; tonAus = () => ton.pause(); let lang = c.tl, zieht = false; s.max = lang; $('ganz').textContent = z(lang);
+    const zeig = () => { if (!zieht) s.value = ton.currentTime; $('jetzt').textContent = z(+s.value); s.style.setProperty('--p', s.value / lang * 100 + '%'); }; zeig();
+    ton.ontimeupdate = zeig; ton.onplay = () => { $('los').textContent = 'Pause'; }; ton.onpause = () => { $('los').textContent = ton.ended ? 'Noch einmal anhören' : 'Weiterhören'; };
+    $('los').onclick = () => ton.paused ? ton.play().catch(() => sag('Die Aufnahme konnte nicht starten. Bitte versuch es noch einmal.')) : ton.pause();
+    s.oninput = () => { zieht = true; zeig(); }; s.onchange = () => { zieht = false; ton.currentTime = +s.value; zeig(); }; }],
+  blick: [`<div class="weg" aria-hidden="true"><i id="auge"></i><b>links</b><b>rechts</b></div><button id="los">Übung starten</button><p style="margin:0">Beginne mit dem Blick nach links. Beim ersten Signalton schau kurz geradeaus und dann nach rechts. Beim zweiten Signalton kehrst du zur Mitte zurück.</p>`, () => {
+    let an = false, fertig = false, stufe = -1; const ton = new Audio('audio/blick.mp3'), p = $('auge'); ton.preload = 'none'; tonAus = () => ton.pause();
+    const lage = x => { p.style.left = `calc(22px + (100% - 44px) * ${x})`; };
+    start(ende => { const a = Date.now(); an = true; fertig = false; stufe = -1; let laut = true; ton.currentTime = 0; ton.play().catch(() => { laut = false; if (an) sag('Der Ton konnte nicht starten. Der Punkt zeigt dir, wann du wechselst.'); });
+      const tick = () => { const s = laut && ton.currentTime > 0 ? ton.currentTime : (Date.now() - a) / 1000, neu = s < 45 ? 0 : s < 53 ? 1 : s < 98 ? 2 : 3; if (neu === stufe) return; stufe = neu; if (neu === 3) { fertig = true; ende('Komm zurück zur Mitte und spüre nach.'); return; } lage([0, .5, 1][neu]); sag(['Lass deinen Blick links ruhen. Dein Kopf bleibt in der Mitte.', 'Schau kurz geradeaus.', 'Lass deinen Blick rechts ruhen.'][neu]); };
+      tick(); uhren.push(setInterval(tick, 250)); }, () => { an = false; if (!fertig) ton.pause(); lage(.5); }); lage(.5); }],
+  zeit: [`<p id="frage" style="margin:0"><b>Wie lange möchtest du dir Zeit nehmen?</b></p><div class="tempo" role="group" aria-labelledby="frage" style="margin:0"><button data-m="1" aria-pressed="false">1 Min.</button><button data-m="2" aria-pressed="true">2 Min.</button><button data-m="3" aria-pressed="false">3 Min.</button></div><div class="licht" aria-hidden="true"><i id="licht"></i></div><button id="los">Zeit starten</button><p style="margin:0">Leise Musik begleitet dich. Am Ende holt dich der Klang einer Zimbel sanft zurück.</p><button id="probe" class="zwei">Zimbel anhören</button>`, c => {
+    // Musik und Zimbel stecken gemeinsam in einer Datei je Dauer, so kommt der Klang auch bei dunklem Display puenktlich
+    let m = 2, an = false; const p = $('licht'); if (c.zs) p.parentNode.hidden = true; const ton = new Audio(), probe = new Audio('audio/zimbel.mp3'); ton.preload = 'none'; probe.preload = 'none';
+    const punkt = (s, f, ms) => { p.style.transition = `transform ${ms}ms linear,background-color ${ms}ms linear,box-shadow ${ms}ms linear`; p.style.transform = `scale(${s})`; p.style.backgroundColor = f; p.style.boxShadow = s > .5 ? '0 0 70px 26px #F9D98A99' : '0 0 0 0 #F9D98A00'; };
+    let fertig = false; tonAus = () => { ton.pause(); probe.pause(); };
+    start(ende => { const g = m * 60, a = Date.now(); an = true; fertig = false; probe.pause(); ton.src = `audio/moment-${m}.mp3`; let laut = true; ton.play().catch(() => { laut = false; if (an) sag('Der Ton konnte nicht starten. Der Punkt zeigt dir die Zeit.'); }); sag(c.zs || 'Beobachte deinen Atem und spür die Decke um dich.'); punkt(1, '#FBE3A4', g * 1000); uhren.push(setInterval(() => { if (laut && ton.currentTime > 0 ? ton.currentTime >= g || ton.ended : Date.now() - a >= g * 1000 + (laut ? 8000 : 0)) { fertig = true; ende('Lass dir Zeit beim Zurückkommen.'); } }, 250)); }, () => { an = false; if (!fertig) ton.pause(); punkt(.07, '#C9B8E4', 1800); });
+    $('probe').onclick = () => { if (!an) { ton.pause(); probe.currentTime = 0; probe.play().catch(() => sag('Der Ton konnte nicht abgespielt werden.')); } };
+    document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (an) return; m = +b.dataset.m; document.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b)); }); }]
+};
+// Bewegtes Bild oben: zuerst als Video; startet es nicht (Handy, Stromsparmodus), dieselbe Bewegung als animiertes Bild
+function bewegt(src) {
+  const box = document.querySelector('.bildw'), k = $('halt'); let el = null, an = false;
+  const zeig = x => { an = x; k.hidden = false; k.setAttribute('aria-label', x ? 'Bewegung anhalten' : 'Bewegung starten'); k.querySelector('path').setAttribute('d', x ? 'M8 6v12M16 6v12' : 'M9 6l9 6-9 6z'); };
+  const setz = e => { el?.remove(); el = e; e.id = 'film'; e.setAttribute('aria-hidden', 'true'); box.insertBefore(e, k); };
+  const alsBild = () => { const b = new Image(); b.alt = ''; b.onload = () => { b.classList.add('da'); zeig(true); }; b.onerror = () => { b.remove(); k.hidden = true; }; setz(b); b.src = src.replace('.mp4', '.webp'); };
+  const alsVideo = () => { const v = document.createElement('video'); let weg = false; const aus = () => { if (weg || !v.isConnected) return; weg = true; alsBild(); };
+    for (const a of ['muted', 'playsinline', 'webkit-playsinline', 'loop', 'autoplay']) v.setAttribute(a, ''); v.muted = true; v.preload = 'auto';
+    v.ontimeupdate = () => { if (v.currentTime > .05 && !weg && !v.classList.contains('da')) { v.classList.add('da'); clearTimeout(t); zeig(true); } }; v.onerror = aus; const t = setTimeout(aus, 3500); setz(v); v.src = src; v.play()?.catch(aus); };
+  k.onclick = () => { if (el?.tagName === 'VIDEO' && el.classList.contains('da')) { if (an) el.pause(); else el.play().catch(() => {}); zeig(!an); } else if (an) { el.remove(); el = null; zeig(false); } else alsBild(); };
+  matchMedia('(prefers-reduced-motion:reduce)').matches ? zeig(false) : alsVideo();
+}
+function karte(n) {
+  const c = SEITEN[n], [ton, dunkel, stark] = TON[c.j]; for (const [k, v] of [['--ton', ton], ['--dunkel', dunkel], ['--stark', stark]]) document.documentElement.style.setProperty(k, v);
+  $('seite').innerHTML = `<header><div class="kopf"><div class="bildw"><img src="img/k${n}.jpg" alt="Aquarell: ${c.bild}">${c.film ? `<button id="halt" aria-label="Bewegung starten" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>` : ''}</div><div><h1>${c.t}</h1><p class="it">„${c.i}“</p></div></div></header>
+<main><section id="uebung" style="background-image:url(img/kopf-${c.j}.png)"><div class="innen"><h2>${c.u}</h2><p class="dauer">${c.d}</p>${c.text || `<ol>${c.s.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ol>`}</div></section>
+${c.hilfe ? `<section class="ton"><div class="innen mitte"><h2>${c.ht}</h2><p>${c.hp}</p><div class="werk">${HILFE[c.hilfe][0]}</div><p id="stand" role="status" style="min-height:1.7em"></p></div></section>` : ''}
+${c.blatt ? `<section class="block"><div class="innen"><h2>Dein Infoblatt</h2><p>Zum Ansehen oder Ausdrucken.</p><a href="${c.blatt[0]}" target="_blank" rel="noopener"><img class="blattbild" src="${c.blatt[0]}" alt="${c.blatt[1]}" loading="lazy"></a></div></section>` : ''}
+${c.link ? `<section class="block"><div class="innen"><h2>${c.link.t}</h2><p>${c.link.p}</p><a class="knopf" href="${c.link.u}" target="_blank" rel="noopener">${c.link.k}</a>${c.link.u.includes('youtu') ? '<p class="pruef">Externes Video. Beim Öffnen gelten die Datenschutzregeln von YouTube.</p>' : ''}</div></section>` : ''}
+<section class="block wissen"><div class="innen"><h2>Mehr dazu</h2>${c.m.map(([a, b]) => `<details><summary>${a}</summary><div>${b}</div></details>`).join('')}</div></section>
+<section class="block"><div class="innen"><h2>${c.at || 'Achte gut auf dich'}</h2>${c.a}</div></section>
+<section class="ton" style="margin-top:80px;padding-bottom:54px"><div class="innen mitte"><h2>Zum Mitnehmen</h2><p class="it" style="font-size:23px;line-height:1.45">${c.e[0]}</p>${c.e[1] ? `<p>${c.e[1]}</p>` : ''}${c.e[2] ? `<p class="it" style="font-size:32px;line-height:1.3;margin:34px 0 6px;color:var(--dunkel)">${c.e[2]}</p>` : ''}</div></section></main>`;
+  if (c.film) bewegt(c.film);
+  if (c.hilfe) HILFE[c.hilfe][1](c);
+}
+function uebersicht() {
+  $('seite').innerHTML = `<main class="innen" style="max-width:1100px;padding-top:48px"><h1>Mehr zu deiner Karte</h1><p>Such dir die Karte aus, die du gerade in der Hand hältst. Oder die, die dich anspricht.</p><div class="karten">${Object.keys(SEITEN).map(Number).sort((a, b) => a - b).map(n => { const c = SEITEN[n]; return `<a href="/${n}/" style="background:${TON[c.j][0]}"><img src="img/k${n}.jpg" alt=""><span>${c.t}</span></a>`; }).join('')}</div></main>`;
+}
+const hinweis = () => { $('seite').innerHTML = `<main class="innen" style="padding-top:48px;padding-bottom:60px"><h1>Gut zu wissen</h1><p>Die Übungen dienen der Selbstfürsorge. Sie ersetzen keine Psychotherapie und keine klinisch-psychologische, ärztliche oder psychiatrische Behandlung und sind nicht für akute Krisen gedacht. In Österreich erreichst du die Telefonseelsorge unter 142 und die Rettung unter 144.</p><p><a href="/">Alle Karten ansehen</a></p></main>`; };
+function route() { stopp(); tonAus(); tonAus = () => {}; const n = (location.pathname.match(/^\/(\d+)\/?$/) || location.hash.match(/^#karte-(\d+)$/) || [])[1]; SEITEN[n] ? karte(n) : location.hash === '#gut-zu-wissen' ? hinweis() : uebersicht(); scrollTo(0, 0); }
+addEventListener('hashchange', route); route();
+}
+</script></body></html>
