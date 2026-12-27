@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mich sanft wiegen</title>
+<title>Das Kind in mir</title>
 <base href="/">
 <meta name="robots" content="noindex">
 <meta name="description" content="Die ausführliche Übung zu deiner Karte.">
@@ -22,6 +22,7 @@ header{background:var(--ton)}.kopf{display:grid;grid-template-columns:minmax(0,1
 
 
 #uebung{background:top/min(100%,760px) auto no-repeat;padding-top:clamp(84px,19vw,142px);text-align:center;scroll-margin-top:0}#uebung ol{list-style:none;counter-reset:s;padding:0;margin:26px 0 0;text-align:left}#uebung li{counter-increment:s;position:relative;padding:0 0 20px 54px}#uebung li::before{content:counter(s);position:absolute;left:0;top:4px;width:34px;text-align:center;font:38px/1 Playfair-Italic,Georgia,serif;color:var(--dunkel)}#uebung li b{display:block;font-size:19px}
+#lang{padding-top:64px}#lang ol{list-style:none;counter-reset:s;padding:0;margin:34px 0 0}#lang li{counter-increment:s;position:relative;padding:0 0 26px 54px}#lang li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;text-align:center;font:38px/1 Playfair-Italic,Georgia,serif;color:var(--dunkel)}#lang h3{padding-top:5px}#lang .mitte{margin-bottom:26px}
 
 
 .takt{display:flex;justify-content:center;gap:clamp(26px,9vw,70px);margin:26px 0 20px}.takt div{width:112px;height:112px;border-radius:50%;background:#fff;color:var(--dunkel);display:grid;place-content:center;font:21px Playfair-Italic,Georgia,serif;transition:background .5s,transform .5s,box-shadow .5s}.takt .an{transform:scale(1.1)}
@@ -40,7 +41,7 @@ footer{background:var(--ink);color:#F1EAFB;padding:32px 0 40px;font-size:15.5px}
 </style>
 <div id="seite"></div>
 <footer><div class="innen"><p><b>HEAL · GROW · LOVE</b><br>MMag. Christina Pletzer, Klinische und Gesundheitspsychologin, Innsbruck</p><p><a href="/#gut-zu-wissen" style="color:#F1EAFB">Gut zu wissen</a></p></div></footer>
-<script src="seiten.js?v=3b305120"></script>
+<script src="seiten.js?v=ac0f16c3"></script>
 <script>
 {
 const $ = i => document.getElementById(i), TON = { fruehling: ['#E6F0DA', '#47683F', '#B9D49C'], sommer: ['#FBF0CF', '#7A5A12', '#EBCB6C'], herbst: ['#F9E3CF', '#94521F', '#F0B98A'], winter: ['#E3E4F6', '#4A4A8F', '#B9BCE8'] };
@@ -77,7 +78,7 @@ const HILFE = {
       tick(); uhren.push(setInterval(tick, 250)); }, () => { an = false; if (!fertig) ton.pause(); lage(.5); }); lage(.5); }],
   zeit: [`<p id="frage" style="margin:0"><b>Wie lange möchtest du dir Zeit nehmen?</b></p><div class="tempo" role="group" aria-labelledby="frage" style="margin:0"><button data-m="1" aria-pressed="false">1 Min.</button><button data-m="2" aria-pressed="true">2 Min.</button><button data-m="3" aria-pressed="false">3 Min.</button></div><div class="licht" aria-hidden="true"><i id="licht"></i></div><button id="los">Zeit starten</button><p style="margin:0">Leise Musik begleitet dich. Am Ende holt dich der Klang einer Zimbel sanft zurück.</p><button id="probe" class="zwei">Zimbel anhören</button>`, c => {
     // Musik und Zimbel stecken gemeinsam in einer Datei je Dauer, so kommt der Klang auch bei dunklem Display puenktlich
-    let m = 2, an = false; const p = $('licht'); if (c.zs) p.parentNode.hidden = true; const ton = new Audio(), probe = new Audio('audio/zimbel.mp3'); ton.preload = 'none'; probe.preload = 'none';
+    let m = c.min ? c.min[1] : 2, an = false; if (c.min) document.querySelectorAll('[data-m]').forEach((b, i) => { b.dataset.m = c.min[i]; b.textContent = c.min[i] + ' Min.'; }); const p = $('licht'); if (c.zs) p.parentNode.hidden = true; const ton = new Audio(), probe = new Audio('audio/zimbel.mp3'); ton.preload = 'none'; probe.preload = 'none';
     const punkt = (s, f, ms) => { p.style.transition = `transform ${ms}ms linear,background-color ${ms}ms linear,box-shadow ${ms}ms linear`; p.style.transform = `scale(${s})`; p.style.backgroundColor = f; p.style.boxShadow = s > .5 ? '0 0 70px 26px #F9D98A99' : '0 0 0 0 #F9D98A00'; };
     let fertig = false; tonAus = () => { ton.pause(); probe.pause(); };
     start(ende => { const g = m * 60, a = Date.now(); an = true; fertig = false; probe.pause(); ton.src = `audio/moment-${m}.mp3`; let laut = true; ton.play().catch(() => { laut = false; if (an) sag('Der Ton konnte nicht starten. Der Punkt zeigt dir die Zeit.'); }); sag(c.zs || 'Beobachte deinen Atem und spür die Decke um dich.'); punkt(1, '#FBE3A4', g * 1000); uhren.push(setInterval(() => { if (laut && ton.currentTime > 0 ? ton.currentTime >= g || ton.ended : Date.now() - a >= g * 1000 + (laut ? 8000 : 0)) { fertig = true; ende('Lass dir Zeit beim Zurückkommen.'); } }, 250)); }, () => { an = false; if (!fertig) ton.pause(); punkt(.07, '#C9B8E4', 1800); });
@@ -100,6 +101,7 @@ function karte(n) {
   const c = SEITEN[n], [ton, dunkel, stark] = TON[c.j]; for (const [k, v] of [['--ton', ton], ['--dunkel', dunkel], ['--stark', stark]]) document.documentElement.style.setProperty(k, v);
   $('seite').innerHTML = `<header><div class="kopf"><div class="bildw"><img src="img/k${n}.jpg" alt="Aquarell: ${c.bild}">${c.film ? `<button id="halt" aria-label="Bewegung starten" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>` : ''}</div><div><h1>${c.t}</h1><p class="it">„${c.i}“</p></div></div></header>
 <main><section id="uebung" style="background-image:url(img/kopf-${c.j}.png)"><div class="innen"><h2>${c.u}</h2><p class="dauer">${c.d}</p>${c.text || `<ol>${c.s.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ol>`}</div></section>
+${c.extra ? `<section class="block" id="lang"><div class="innen"><div class="mitte"><h2>${c.extra.t}</h2><p class="it" style="font-size:21px;line-height:1.4;text-wrap:balance">${c.extra.p}</p><p class="dauer">${c.extra.d}</p></div>${c.extra.text}<ol>${c.extra.s.map(([a, b]) => `<li><h3>${a}</h3>${b}</li>`).join('')}</ol></div></section>` : ''}
 ${c.hilfe ? `<section class="ton"><div class="innen mitte"><h2>${c.ht}</h2><p>${c.hp}</p><div class="werk">${HILFE[c.hilfe][0]}</div><p id="stand" role="status" style="min-height:1.7em"></p></div></section>` : ''}
 ${c.blatt ? `<section class="block"><div class="innen"><h2>Dein Infoblatt</h2><p>Zum Ansehen oder Ausdrucken.</p><a href="${c.blatt[0]}" target="_blank" rel="noopener"><img class="blattbild" src="${c.blatt[0]}" alt="${c.blatt[1]}" loading="lazy"></a></div></section>` : ''}
 ${c.link ? `<section class="block"><div class="innen"><h2>${c.link.t}</h2><p>${c.link.p}</p><a class="knopf" href="${c.link.u}" target="_blank" rel="noopener">${c.link.k}</a>${c.link.u.includes('youtu') ? '<p class="pruef">Externes Video. Beim Öffnen gelten die Datenschutzregeln von YouTube.</p>' : ''}</div></section>` : ''}
