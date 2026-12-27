@@ -12,7 +12,7 @@
 h1,h2,h3{font-family:Playfair-Medium,Georgia,serif;font-weight:400;color:var(--vio);line-height:1.14;margin:0;text-wrap:balance}h1{font-size:clamp(38px,7vw,60px)}h2{font-size:clamp(28px,4.6vw,38px)}h3{font-size:22px}
 b,strong{font-family:Lato-Bold,Lato,sans-serif;font-weight:400}.it{font-family:Playfair-Italic,Georgia,serif}p{margin:.7em 0}.innen{max-width:720px;margin:auto;padding:0 22px}
 button,.knopf{font:17px/1.3 Lato-Bold,Lato,sans-serif;min-height:50px;padding:12px 24px;border-radius:26px;border:0;background:var(--vio);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:10px}:focus-visible{outline:3px solid #E3A06B;outline-offset:3px}
-.ton{position:relative;background:var(--ton);margin-top:56px;padding:22px 0 44px}.ton::before{content:"";position:absolute;inset:-39px 0 auto;height:40px;background:var(--ton);-webkit-mask:var(--welle) center/100% 100% no-repeat;mask:var(--welle) center/100% 100% no-repeat}
+.ton p{text-wrap:pretty}.ton{position:relative;background:var(--ton);margin-top:56px;padding:22px 0 44px}.ton::before{content:"";position:absolute;inset:-39px 0 auto;height:40px;background:var(--ton);-webkit-mask:var(--welle) center/100% 100% no-repeat;mask:var(--welle) center/100% 100% no-repeat}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
@@ -40,7 +40,7 @@ footer{background:var(--ink);color:#F1EAFB;padding:32px 0 40px;font-size:15.5px}
 </style>
 <div id="seite"></div>
 <footer><div class="innen"><p><b>HEAL · GROW · LOVE</b><br>MMag. Christina Pletzer, Klinische und Gesundheitspsychologin, Innsbruck</p><p><a href="/#gut-zu-wissen" style="color:#F1EAFB">Gut zu wissen</a></p></div></footer>
-<script src="seiten.js?v=e100bb2e"></script>
+<script src="seiten.js?v=6756c8bb"></script>
 <script>
 {
 const $ = i => document.getElementById(i), TON = { fruehling: ['#E6F0DA', '#47683F', '#B9D49C'], sommer: ['#FBF0CF', '#7A5A12', '#EBCB6C'], herbst: ['#F9E3CF', '#94521F', '#F0B98A'], winter: ['#E3E4F6', '#4A4A8F', '#B9BCE8'] };
@@ -105,7 +105,7 @@ ${c.blatt ? `<section class="block"><div class="innen"><h2>Dein Infoblatt</h2><p
 ${c.link ? `<section class="block"><div class="innen"><h2>${c.link.t}</h2><p>${c.link.p}</p><a class="knopf" href="${c.link.u}" target="_blank" rel="noopener">${c.link.k}</a>${c.link.u.includes('youtu') ? '<p class="pruef">Externes Video. Beim Öffnen gelten die Datenschutzregeln von YouTube.</p>' : ''}</div></section>` : ''}
 <section class="block wissen"><div class="innen"><h2>Mehr dazu</h2>${c.m.map(([a, b]) => `<details${a === c.auf ? ' open' : ''}><summary>${a}</summary><div>${b}</div></details>`).join('')}</div></section>
 <section class="block"><div class="innen"><h2>${c.at || 'Achte gut auf dich'}</h2>${c.a}</div></section>
-<section class="ton" style="margin-top:80px;padding-bottom:54px"><div class="innen mitte"><h2>Zum Mitnehmen</h2><p class="it" style="font-size:23px;line-height:1.45">${c.e[0]}</p>${c.e[1] ? `<p>${c.e[1]}</p>` : ''}${c.e[2] ? `<p class="it" style="font-size:32px;line-height:1.3;margin:34px 0 6px;color:var(--dunkel)">${c.e[2]}</p>` : ''}</div></section></main>`;
+<section class="ton" style="margin-top:80px;padding-bottom:54px"><div class="innen mitte"><h2>Zum Mitnehmen</h2>${c.e[0] ? `<p class="it" style="font-size:23px;line-height:1.45">${c.e[0]}</p>` : ''}${c.e[1] ? `<p>${c.e[1]}</p>` : ''}${c.e[2] ? `<p class="it" style="font-size:32px;line-height:1.3;margin:34px 0 6px;color:var(--dunkel)">${c.e[2]}</p>` : ''}</div></section></main>`;
   if (c.film) bewegt(c.film, [5, 6, 10, 13, 14, 40].includes(+n));
   if (c.hilfe) HILFE[c.hilfe][1](c);
 }
