@@ -16,7 +16,7 @@ form{display:grid;gap:12px}label{font-family:Lato-Bold,Lato,sans-serif;text-alig
 (() => {
   if (location.protocol === 'http:' && !/^(localhost|127\.)/.test(location.hostname)) { location.replace('https:' + location.href.slice(5)); return; }
   const $ = i => document.getElementById(i), K = 'hgl-zugang', b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), rein = s => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const laden = fetch('deck.json?v=0633ddc6').then(r => { if (!r.ok) throw 0; return r.json(); }); laden.catch(() => {});
+  const laden = fetch('deck.json?v=75ffd9bb').then(r => { if (!r.ok) throw 0; return r.json(); }); laden.catch(() => {});
   async function auf(code, still) {
     $('b').disabled = true; $('m').textContent = 'Einen Moment, deine Karten werden geöffnet.';
     let d; try { d = await laden; } catch { $('m').textContent = 'Die Karten konnten nicht geladen werden. Prüf bitte deine Internetverbindung und lade die Seite neu.'; $('b').disabled = false; return; }
