@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mail-Signatur</title>
+<style>
+body{margin:0;padding:28px 20px 60px;background:#fff;color:#3B2A5A;font-family:Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.ui{-webkit-user-select:none;user-select:none;max-width:420px}
+button{font:600 17px Helvetica,Arial,sans-serif;background:#5C3D8F;color:#fff;border:0;border-radius:28px;padding:16px 28px;width:100%;margin:28px 0 12px}
+#info{font-size:16px;line-height:1.5}
+</style></head><body>
+<div id="sig"><div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#333333"><span style="font-family:Georgia,serif;font-size:20px;color:#2E1A87"><b>MMag.ª Christina Pletzer</b></span><br>Klinische &amp; Gesundheitspsychologin<br><br>Dr.-Stumpf-Straße 41, 6020 Innsbruck<br><a href="tel:+436706505303" style="color:#333333;text-decoration:none">+43 670 650 53 03</a><br><a href="mailto:christina@praxispletzer.at" style="color:#333333;text-decoration:none">christina@praxispletzer.at</a><br><a href="https://christina-pletzer.at" style="color:#333333;text-decoration:none">christina-pletzer.at</a><br><br><img src="https://karten.christina-pletzer.at/signatur/logo.png" width="150" height="120" alt="Christina Pletzer – Psychologische Praxis" style="width:150px;height:120px;border:0"></div></div>
+<div class="ui"><button id="b" type="button">Signatur kopieren</button>
+<div id="info" role="status">Danach: Einstellungen → Apps → Mail → Signatur → Feld „iCloud“ → Einsetzen.</div></div>
+<script>
+document.getElementById('b').onclick=async function(){
+  var s=document.getElementById('sig'),n=document.getElementById('info'),ok=false;
+  try{
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html':new Blob([s.innerHTML],{type:'text/html'}),
+      'text/plain':new Blob([s.innerText],{type:'text/plain'})})]);ok=true;
+  }catch(e){
+    var r=document.createRange(),g=getSelection();r.selectNodeContents(s);g.removeAllRanges();g.addRange(r);
+    try{ok=document.execCommand('copy')}catch(x){}
+  }
+  n.textContent=ok?'Kopiert ✓ Jetzt: Einstellungen → Apps → Mail → Signatur → Feld „iCloud“ leeren → Einsetzen.':'Das Kopieren hat nicht geklappt. Bitte die Signatur oben markieren und auf „Kopieren“ tippen.';
+};
+</script></body></html>
