@@ -41,7 +41,7 @@ footer{background:var(--ink);color:#F1EAFB;padding:32px 0 40px;font-size:15.5px}
 </style>
 <div id="seite"></div>
 <footer><div class="innen"><p><b>HEAL · GROW · LOVE</b><br>MMag. Christina Pletzer, Klinische und Gesundheitspsychologin, Innsbruck</p><p><a href="/#gut-zu-wissen" style="color:#F1EAFB">Gut zu wissen</a></p></div></footer>
-<script src="seiten.js?v=198637b3"></script>
+<script>const SEITEN = {};</script>
 <script>
 {
 const $ = i => document.getElementById(i), TON = { fruehling: ['#E6F0DA', '#47683F', '#B9D49C'], sommer: ['#FBF0CF', '#7A5A12', '#EBCB6C'], herbst: ['#F9E3CF', '#94521F', '#F0B98A'], winter: ['#E3E4F6', '#4A4A8F', '#B9BCE8'] };
@@ -112,9 +112,9 @@ ${c.link ? `<section class="block"><div class="innen"><h2>${c.link.t}</h2><p>${c
   if (c.hilfe) HILFE[c.hilfe][1](c);
 }
 function uebersicht() {
-  $('seite').innerHTML = `<main class="innen" style="max-width:1100px;padding-top:48px"><h1>Mehr zu deiner Karte</h1><p>Such dir die Karte aus, die du gerade in der Hand hältst. Oder die, die dich anspricht.</p><div class="karten">${Object.keys(SEITEN).map(Number).sort((a, b) => a - b).map(n => { const c = SEITEN[n]; return `<a href="/${n}/" style="background:${TON[c.j][0]}"><img src="img/k${n}.jpg" alt=""><span>${c.t}</span></a>`; }).join('')}</div></main>`;
+  $('seite').innerHTML = `<main class="innen" style="padding-top:48px;padding-bottom:60px"><h1>Mehr zu deiner Karte</h1><p>Scanne den QR-Code auf deiner Karte. Dann kommst du direkt zur passenden Übung.</p><p><a href="/#gut-zu-wissen">Gut zu wissen</a></p></main>`;
 }
-const hinweis = () => { $('seite').innerHTML = `<main class="innen" style="padding-top:48px;padding-bottom:60px"><h1>Gut zu wissen</h1><p>Die Übungen dienen der Selbstfürsorge. Sie ersetzen keine Psychotherapie und keine klinisch-psychologische, ärztliche oder psychiatrische Behandlung und sind nicht für akute Krisen gedacht. In Österreich erreichst du die Telefonseelsorge unter 142 und die Rettung unter 144.</p><p><a href="/">Alle Karten ansehen</a></p></main>`; };
+const hinweis = () => { $('seite').innerHTML = `<main class="innen" style="padding-top:48px;padding-bottom:60px"><h1>Gut zu wissen</h1><p>Die Übungen dienen der Selbstfürsorge. Sie ersetzen keine Psychotherapie und keine klinisch-psychologische, ärztliche oder psychiatrische Behandlung und sind nicht für akute Krisen gedacht. In Österreich erreichst du die Telefonseelsorge unter 142 und die Rettung unter 144.</p></main>`; };
 function route() { stopp(); tonAus(); tonAus = () => {}; const n = (location.pathname.match(/^\/(\d+)\/?$/) || location.hash.match(/^#karte-(\d+)$/) || [])[1]; SEITEN[n] ? karte(n) : location.hash === '#gut-zu-wissen' ? hinweis() : uebersicht(); scrollTo(0, 0); }
 addEventListener('hashchange', route); route();
 }
